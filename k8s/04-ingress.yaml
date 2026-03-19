@@ -1,0 +1,53 @@
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: strip-producer-prefix
+  namespace: apps
+spec:
+  stripPrefix:
+    prefixes:
+      - /producer
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: strip-consumer-prefix
+  namespace: apps
+spec:
+  stripPrefix:
+    prefixes:
+      - /consumer
+---
+apiVersion: traefik.io/v1alpha1
+kind: IngressRoute
+metadata:
+  name: producer-route
+  namespace: apps
+spec:
+  entryPoints:
+    - web
+  routes:
+    - match: PathPrefix(`/producer`)
+      kind: Rule
+      middlewares:
+        - name: strip-producer-prefix
+      services:
+        - name: kafka-producer
+          port: 8080
+---
+apiVersion: traefik.io/v1alpha1
+kind: IngressRoute
+metadata:
+  name: consumer-route
+  namespace: apps
+spec:
+  entryPoints:
+    - web
+  routes:
+    - match: PathPrefix(`/consumer`)
+      kind: Rule
+      middlewares:
+        - name: strip-consumer-prefix
+      services:
+        - name: kafka-consumer
+          port: 8080

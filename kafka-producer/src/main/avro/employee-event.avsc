@@ -1,0 +1,20 @@
+{
+  "type": "record",
+  "name": "EmployeeEvent",
+  "namespace": "com.example.avro",
+  "doc": "Employee domain event published by the Employee Management service",
+  "fields": [
+    {"name": "eventId",     "type": "string", "doc": "Unique event UUID"},
+    {"name": "eventType",   "type": "string", "doc": "CREATED | UPDATED | DELETED"},
+    {"name": "timestamp",   "type": "long",   "doc": "Epoch millis"},
+    {"name": "employeeId",  "type": "string", "doc": "Unique employee UUID"},
+    {"name": "firstName",   "type": "string"},
+    {"name": "lastName",    "type": "string"},
+    {"name": "email",       "type": "string"},
+    {"name": "department",  "type": "string"},
+    {"name": "designation", "type": "string"},
+    {"name": "salary",      "type": "double"},
+    {"name": "phone",       "type": ["null", "string"], "default": null},
+    {"name": "joiningDate", "type": "string", "doc": "ISO date: YYYY-MM-DD"}
+  ]
+}
