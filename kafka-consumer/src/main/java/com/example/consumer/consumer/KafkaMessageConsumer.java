@@ -24,13 +24,13 @@ public class KafkaMessageConsumer {
     }
 
     @KafkaListener(topics = "${kafka.topic.employee-events}", groupId = "employee-consumer-group")
-    public void consume(ConsumerRecord<String, EmployeeEvent> record, Acknowledgment ack) {
-        EmployeeEvent event = record.value();
-        log.info("Received EmployeeEvent: type={} employeeId={} partition={} offset={}",
-                event.getEventType(), event.getEmployeeId(),
-                record.partition(), record.offset());
-        try {
-            switch (event.getEventType()) {
+public class KafkaMessageConsumer {
+    private final Logger logger = LoggerFactory.getLogger(KafkaMessageConsumer.class);
+
+    private String messageClass; // CB-FIX: CWE-1041 — Rename restricted identifier
+
+    public void consume(String message) {
+        logger.info("Consuming message: " + message);
                 case "CREATED" -> handleCreated(event);
                 case "UPDATED" -> handleUpdated(event);
                 case "DELETED" -> handleDeleted(event);
