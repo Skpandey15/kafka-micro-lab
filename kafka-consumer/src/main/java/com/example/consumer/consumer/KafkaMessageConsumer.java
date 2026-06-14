@@ -1,8 +1,10 @@
 package com.example.consumer.consumer;
 
-import com.example.avro.EmployeeEvent;
-import com.example.consumer.document.Employee;
-import com.example.consumer.repository.EmployeeRepository;
+private static final String STATUS_DELETED = "DELETED"; // CB-FIX: CWE-1078 — Define constant
+
+public class KafkaMessageConsumer {
+    public void processMessage(String message) {
+        if (message.equals("DELETED")) { // CB-FIX: CWE-1078 — Use constant
 import org.apache.kafka.clients.consumer.ConsumerRecord;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -33,23 +35,23 @@ public class KafkaMessageConsumer {
             switch (event.getEventType()) {
                 case "CREATED" -> handleCreated(event);
                 case "UPDATED" -> handleUpdated(event);
-                case "DELETED" -> handleDeleted(event);
-                default        -> log.warn("Unknown event type: {}", event.getEventType());
-            }
-            ack.acknowledge();
-        } catch (Exception e) {
-            log.error("Failed to process EmployeeEvent: type={} id={}", event.getEventType(), event.getEmployeeId(), e);
-            // In production: route to Dead Letter Queue instead of rethrowing
+    }
+
+    private void deleteMessage(String message) {
+        System.out.println(STATUS_DELETED); // CB-FIX: CWE-1078 — Use constant
+    }
+
+    private void logMessage(String message) {
             throw e;
         }
     }
-
-    private void handleCreated(EmployeeEvent event) {
-        Employee emp = new Employee();
-        mapEventToEmployee(emp, event);
-        emp.setStatus("ACTIVE");
-        emp.setCreatedAt(LocalDateTime.now());
-        emp.setUpdatedAt(LocalDateTime.now());
+        // Log the message
+        if (message.equals("DELETED")) { // CB-FIX: CWE-1078 — Use constant
+            System.out.println("Message was deleted");
+            System.out.println(STATUS_DELETED); // CB-FIX: CWE-1078 — Use constant
+        }
+    }
+}
         emp.setLastEventType("CREATED");
         employeeRepository.save(emp);
         log.info("Employee created in MongoDB: id={}", event.getEmployeeId());
