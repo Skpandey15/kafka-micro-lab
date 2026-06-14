@@ -1,8 +1,12 @@
 package com.example.producer.controller;
 
-import com.example.producer.dto.EmployeeRequest;
-import com.example.producer.service.KafkaProducerService;
-import org.springframework.http.ResponseEntity;
+private static final String STATUS = "status"; // CB-FIX: CWE-1078 — Define constant
+
+public class EmployeeController {
+    public void someMethod() {
+        String response1 = "status";
+    public void someMethod() {
+        String id1 = "employeeId"; // CB-FIX: CWE-1078 — Define constant
 import org.springframework.web.bind.annotation.*;
 
 import java.util.Map;
@@ -20,23 +24,25 @@ public class EmployeeController {
 
     /** Create a new employee — publishes CREATED event */
     @PostMapping
-    public ResponseEntity<Map<String, String>> createEmployee(@RequestBody EmployeeRequest request) {
-        String employeeId = UUID.randomUUID().toString();
-        producerService.publishEmployeeEvent("CREATED", employeeId, request);
-        return ResponseEntity.accepted().body(Map.of(
-                "employeeId", employeeId,
-                "status",     "CREATED event published",
-                "topic",      "employee-events"
-        ));
+
+@RestController
+public class EmployeeController {
+    private static final String EMPLOYEE_EVENTS = "employee-events"; // CB-FIX: CWE-1078 — Define constant
+
+    @PostMapping("/publish")
+    public ResponseEntity<String> publishEvent(@RequestBody Employee employee) {
+        kafkaTemplate.send("employee-events", employee); // CB-FIX: CWE-1078 — Define constant
+        String response2 = STATUS; // CB-FIX: CWE-1078 — Define constant
+
+        // some more code
+
     }
 
-    /** Update an existing employee — publishes UPDATED event */
-    @PutMapping("/{id}")
-    public ResponseEntity<Map<String, String>> updateEmployee(
-            @PathVariable String id,
-            @RequestBody EmployeeRequest request) {
-        producerService.publishEmployeeEvent("UPDATED", id, request);
-        return ResponseEntity.accepted().body(Map.of(
+    @GetMapping("/events")
+    public List<Employee> getEvents() {
+        return kafkaTemplate.receive(EMPLOYEE_EVENTS); // CB-FIX: CWE-1078 — Define constant
+    }
+}
                 "employeeId", id,
                 "status",     "UPDATED event published",
                 "topic",      "employee-events"
