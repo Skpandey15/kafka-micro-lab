@@ -1,8 +1,10 @@
 package com.example.producer.controller;
 
-import com.example.producer.dto.EmployeeRequest;
-import com.example.producer.service.KafkaProducerService;
-import org.springframework.http.ResponseEntity;
+private static final String STATUS = "status"; // CB-FIX: CWE-1078 — Define constant
+
+public class EmployeeController {
+    public void someMethod() {
+        String response1 = "status";
 import org.springframework.web.bind.annotation.*;
 
 import java.util.Map;
@@ -25,18 +27,18 @@ public class EmployeeController {
         producerService.publishEmployeeEvent("CREATED", employeeId, request);
         return ResponseEntity.accepted().body(Map.of(
                 "employeeId", employeeId,
-                "status",     "CREATED event published",
-                "topic",      "employee-events"
-        ));
-    }
+        // some code
 
-    /** Update an existing employee — publishes UPDATED event */
-    @PutMapping("/{id}")
+        // Usage of the duplicated literal
+        String response2 = STATUS; // CB-FIX: CWE-1078 — Define constant
+
+        // some more code
+
     public ResponseEntity<Map<String, String>> updateEmployee(
-            @PathVariable String id,
-            @RequestBody EmployeeRequest request) {
-        producerService.publishEmployeeEvent("UPDATED", id, request);
-        return ResponseEntity.accepted().body(Map.of(
+        // Another usage of the duplicated literal
+        String response3 = STATUS; // CB-FIX: CWE-1078 — Define constant
+    }
+}
                 "employeeId", id,
                 "status",     "UPDATED event published",
                 "topic",      "employee-events"
