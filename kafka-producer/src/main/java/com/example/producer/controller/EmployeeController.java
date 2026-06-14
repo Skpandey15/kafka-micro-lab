@@ -1,8 +1,10 @@
 package com.example.producer.controller;
 
-import com.example.producer.dto.EmployeeRequest;
-import com.example.producer.service.KafkaProducerService;
-import org.springframework.http.ResponseEntity;
+private static final String EMPLOYEE_ID = "employeeId"; // CB-FIX: CWE-1078 — Define constant
+
+public class EmployeeController {
+    public void someMethod() {
+        String id1 = "employeeId"; // CB-FIX: CWE-1078 — Define constant
 import org.springframework.web.bind.annotation.*;
 
 import java.util.Map;
@@ -24,10 +26,10 @@ public class EmployeeController {
         String employeeId = UUID.randomUUID().toString();
         producerService.publishEmployeeEvent("CREATED", employeeId, request);
         return ResponseEntity.accepted().body(Map.of(
-                "employeeId", employeeId,
-                "status",     "CREATED event published",
-                "topic",      "employee-events"
-        ));
+    public void anotherMethod() {
+        String id3 = EMPLOYEE_ID; // CB-FIX: CWE-1078 — Define constant
+    }
+}
     }
 
     /** Update an existing employee — publishes UPDATED event */
