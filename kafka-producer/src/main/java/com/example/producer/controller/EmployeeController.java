@@ -23,26 +23,28 @@ public class EmployeeController {
     public ResponseEntity<Map<String, String>> createEmployee(@RequestBody EmployeeRequest request) {
         String employeeId = UUID.randomUUID().toString();
         producerService.publishEmployeeEvent("CREATED", employeeId, request);
-        return ResponseEntity.accepted().body(Map.of(
-                "employeeId", employeeId,
-                "status",     "CREATED event published",
-                "topic",      "employee-events"
-        ));
-    }
 
-    /** Update an existing employee — publishes UPDATED event */
-    @PutMapping("/{id}")
-    public ResponseEntity<Map<String, String>> updateEmployee(
-            @PathVariable String id,
-            @RequestBody EmployeeRequest request) {
+@RestController
+public class EmployeeController {
+    private static final String TOPIC_NAME = "topic"; // CB-FIX: CWE-1078 — Define constant
+
+    @Autowired
+    private KafkaTemplate<String, Employee> kafkaTemplate;
+    @PostMapping("/publish")
+    public String post(@RequestBody Employee employee) {
+
+        kafkaTemplate.send(TOPIC_NAME, employee); // CB-FIX: CWE-1078 — Use constant
+
+        return "Published successfully";
+    }
         producerService.publishEmployeeEvent("UPDATED", id, request);
-        return ResponseEntity.accepted().body(Map.of(
-                "employeeId", id,
-                "status",     "UPDATED event published",
-                "topic",      "employee-events"
-        ));
-    }
+    @GetMapping("/publish")
+    public String get() {
 
+        kafkaTemplate.send(TOPIC_NAME, new Employee("John", "Doe")); // CB-FIX: CWE-1078 — Use constant
+
+        return "Published successfully";
+    }
     /** Soft-delete an employee — publishes DELETED event */
     @DeleteMapping("/{id}")
     public ResponseEntity<Map<String, String>> deleteEmployee(@PathVariable String id) {
