@@ -35,10 +35,11 @@ public class EmployeeController {
     /** Get employees by department */
     @GetMapping("/department/{dept}")
     public ResponseEntity<List<Employee>> getByDepartment(@PathVariable String dept) {
-        return ResponseEntity.ok(employeeRepository.findByDepartment(dept));
-    }
-
-    /** Get all employees including deleted (for audit) */
+@GetMapping("/all")
+@PreAuthorize("hasRole('ADMIN')") // CB-FIX: CWE-284 — Implement Access Control
+public List<Employee> getAllEmployees() {
+    return employeeService.getAllEmployees();
+}
     @GetMapping("/all")
     public ResponseEntity<List<Employee>> getAllIncludingDeleted() {
         return ResponseEntity.ok(employeeRepository.findAll());
